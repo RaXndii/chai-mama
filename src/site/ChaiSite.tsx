@@ -17,6 +17,7 @@ import { chaimama as copy, useLocale } from '@/content';
 import { BLENDS, type BlendId } from '@/content/chaimama';
 import { LOCALES } from '@/content/types';
 import { inScroll, pathOf, type ChaiPage } from '../routes';
+import { cardShop } from './layout';
 import {
   LAYERS,
   layerPlacement,
@@ -481,7 +482,7 @@ export default function ChaiSite() {
   const shopMove = (p: number, vh: number) => {
     const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
     const still = qualityStore.getState().reducedMotion;
-    const card = window.innerWidth <= 900;
+    const card = cardShop(window.innerWidth, window.innerHeight);
     const set = (el: HTMLElement | null | undefined, opacity: number, transform: string) => {
       if (!el) return;
       el.style.opacity = opacity.toFixed(3);

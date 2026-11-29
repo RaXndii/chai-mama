@@ -1923,14 +1923,14 @@
 }
 
 /* A narrower landscape screen: the card takes a little more of it. */
-@media (max-width: 1180px) and (min-width: 901px) {
+@media (max-width: 1180px) and (min-width: 901px) and (orientation: landscape) {
   .chai-shop__panel {
     inline-size: min(56rem, 57vw);
   }
 }
 
 /* A smaller laptop: the cards and the summary a little closer, so every name keeps to its line. */
-@media (max-width: 1440px) and (min-width: 901px) {
+@media (max-width: 1440px) and (min-width: 901px) and (orientation: landscape) {
   .chai-shop__panel {
     grid-template-columns: minmax(0, 1fr) 12.5rem;
   }
@@ -1963,7 +1963,7 @@
 }
 
 /* ---- A phone or a tablet held upright: the pack in a band at the top, the shop on a sheet under it ---- */
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
   .chai-shop {
     display: flex;
     flex-direction: column;
@@ -6751,5 +6751,193 @@ html:has(.chai-checkout) {
   .chai-rp__grid li,
   .chai-rcard[data-lit] {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Tablets and laptops (CM-026). The site is drawn for phones first; these give the larger screens their own.
+   ========================================================================== */
+
+/* A tablet held upright: like a large phone — the slogan and the blend over the sky, the pack in the middle,
+   the switch and Shop now under it (the picture fills the screen from top to bottom, so the pack is large and
+   nothing can sit beside it). */
+@media (min-width: 721px) and (max-width: 1100px) and (orientation: portrait) {
+  .chai-hero__copy {
+    inset-block: calc(6rem + var(--safe-top)) calc(2.5rem + var(--safe-bottom));
+    inset-inline: var(--pad);
+    max-inline-size: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+    pointer-events: none;
+  }
+  .chai-hero__copy::before {
+    inset: -4rem 10% auto;
+    block-size: 18rem;
+  }
+  .chai-headline {
+    align-self: center;
+    font-size: clamp(2.6rem, 1.2rem + 3.2vw, 3.6rem);
+    line-height: 1.35;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .chai-blend-name {
+    font-size: clamp(1.8rem, 1rem + 1.8vw, 2.4rem);
+  }
+  .chai-hero__choose {
+    display: contents;
+  }
+  .chai-eyebrow--hero,
+  .chai-hero .chai-lede {
+    display: none;
+  }
+  .chai-blends {
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-self: center;
+    inline-size: min(100%, 36rem);
+    gap: 0.75rem;
+    margin-block-start: auto;
+    pointer-events: auto;
+  }
+  .chai-blend {
+    flex: 1 1 0;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: 56px;
+    border-color: rgb(22 19 15 / 0.12);
+    background: rgb(250 246 238 / 0.96);
+    box-shadow: 0 10px 24px -14px rgb(40 22 6 / 0.55);
+    font: 600 1.15rem / 1 var(--serif);
+    white-space: nowrap;
+  }
+  .chai:lang(ckb) .chai-blend {
+    font-family: var(--kufi);
+  }
+  .chai-buy {
+    align-self: center;
+    inline-size: min(100%, 36rem);
+    min-block-size: 60px;
+    margin-block-start: 0.9rem;
+    justify-content: center;
+    font-size: 1.35rem;
+    pointer-events: auto;
+  }
+  .chai-scroll {
+    display: none;
+  }
+}
+
+/* The shop's sheet on a wider screen (a tablet held upright): its contents kept to a comfortable width. */
+@media (min-width: 601px) and (max-width: 900px),
+  (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
+  .chai-shop__panel {
+    padding-inline: max(2rem, calc((100% - 40rem) / 2));
+    padding-block-start: 1.5rem;
+    gap: 0.9rem;
+  }
+  .chai-shop__name {
+    font-size: 2.1rem;
+  }
+  .chai-shop__price {
+    font-size: 1.4rem;
+  }
+  .chai-shop__inside .chai-ing__chip {
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+  }
+  .chai-option,
+  [dir='rtl'] .chai-option {
+    min-block-size: 64px;
+  }
+  .chai-option__name {
+    font-size: 1.02rem;
+  }
+}
+
+/* The blends, from a tablet up: each a wide feature — its pack large on one side, its words on the other
+   (the second the other way round), rather than two phone cards side by side. */
+@media (min-width: 760px) {
+  .chai-teas__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    inline-size: min(100%, 72rem);
+  }
+  .chai-tea {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: none;
+    border-radius: 32px;
+  }
+  .chai-tea:nth-child(even) .chai-tea__stage {
+    order: 2;
+  }
+  .chai-tea__stage {
+    block-size: auto;
+    min-block-size: clamp(22rem, 14rem + 12vw, 30rem);
+  }
+  /* The pack kept whole inside its half, however tall or narrow the half is. */
+  .chai-tea__pack {
+    position: absolute;
+    inset: 8% 10% 13%;
+    inline-size: 80%;
+    block-size: 79%;
+    max-inline-size: none;
+    margin: 0;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  .chai-tea__body {
+    align-content: center;
+    gap: 0.9rem;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+  }
+  .chai-tea__tag {
+    font-size: 0.78rem;
+  }
+  .chai-tea__name {
+    font-size: clamp(2rem, 1.2rem + 2vw, 3rem);
+  }
+  .chai-tea__description {
+    max-inline-size: 34rem;
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.12rem);
+    line-height: 1.6;
+  }
+  .chai-tea__inside {
+    grid-template-columns: repeat(auto-fill, 5rem);
+    gap: 1rem 0.6rem;
+    margin-block: 0.6rem 0.4rem;
+  }
+  .chai-tea .chai-ing__chip {
+    inline-size: 3.8rem;
+    block-size: 3.8rem;
+  }
+  .chai-tea .chai-ing__name {
+    font-size: 0.74rem;
+  }
+  .chai-tea__buy {
+    justify-self: start;
+    min-block-size: 56px;
+    padding-inline: 1.6rem;
+    font-size: 1.05rem;
+  }
+  .chai-teas__title {
+    font-size: clamp(2.4rem, 1.4rem + 2.4vw, 3.6rem);
+  }
+}
+
+/* A laptop's larger type: everything set in rem grows a step, so text reads at a laptop's distance rather
+   than a phone's. (Only where the screen is tall enough for the shop to stay on one screen.) */
+@media (min-width: 1280px) and (min-height: 760px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 880px) {
+  html {
+    font-size: 112.5%;
   }
 }

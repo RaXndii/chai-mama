@@ -918,6 +918,36 @@ test.describe('Chai Mama — the shop (CM-010)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a tablet held upright and a laptop get their own layouts (CM-026)', async ({ page }) => {
+    // A tablet held upright: the words above the pack, the switch and Shop now below it, nothing over it.
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page.goto('/');
+    await expect(site(page)).toHaveAttribute('data-stage', 'home', { timeout: LONG });
+    const pack = (await page.locator('.chai-pouch--heritage img').boundingBox())!;
+    const headline = (await page.getByRole('heading', { level: 1, name: SLOGAN }).boundingBox())!;
+    const buy = (await page.getByTestId('chai-buy').boundingBox())!;
+    expect(headline.y + headline.height).toBeLessThan(pack.y + pack.height * 0.15);
+    expect(buy.y).toBeGreaterThan(pack.y + pack.height * 0.6);
+    // The blends: each a wide feature, its pack beside its words (the second the other way round).
+    const stage = async (id: string) =>
+      (await page.locator(`[data-testid=chai-tea-${id}] .chai-tea__stage`).boundingBox())!;
+    const body = async (id: string) =>
+      (await page.locator(`[data-testid=chai-tea-${id}] .chai-tea__body`).boundingBox())!;
+    expect((await stage('heritage')).x).toBeLessThan((await body('heritage')).x);
+    expect((await stage('lovely')).x).toBeGreaterThan((await body('lovely')).x);
+    // Its shop is the sheet, as on a phone.
+    await page.goto('/shop');
+    await expect(page.locator('.chai-journey')).toHaveAttribute('data-shop', 'in', { timeout: LONG });
+    const panel = (await page.locator('.chai-shop__panel').boundingBox())!;
+    expect(panel.x).toBe(0);
+    expect(Math.round(panel.width)).toBe(820);
+    // A laptop: its type a step larger than a phone's.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))).toBe(
+      17,
+    );
+  });
+
   test('nothing falls on any page any more (CM-020): no canvas, no worker', async ({ page }) => {
     const workers: string[] = [];
     page.on('worker', (w) => workers.push(w.url()));

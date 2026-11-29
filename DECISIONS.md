@@ -1,5 +1,21 @@
 # Decisions
 
+## CM-026 · 2026-11-29 · a layout for tablets and laptops
+
+The owner: the site is drawn for phones — on a laptop it looks the same as on a phone, or close; make the laptop
+version (and the tablet's), changing designs where it helps.
+
+- **Laptops:** the type is a step larger (17 px from 1280 px wide, 18 px from 1600 px — where the screen is tall
+  enough for the shop to stay on one screen), so it reads at a laptop's distance. The blends are no longer two
+  phone cards side by side: each is a wide feature, its pack large on one half, its words, ingredients and Buy
+  now on the other, the second the other way round. (The hero, the shop, the share page, the reviews page and
+  Our Story already had their own wide layouts.)
+- **A tablet held upright** is laid out as a large phone, which is what its screen is: the slogan and the blend
+  over the sky, the pack large in the middle (no more words over the pack), the switch and Shop now under it;
+  its shop is the sheet under the pack (also on a 1024 px iPad Pro), its contents kept to a comfortable width.
+  The blends are the wide features there too. `layout.ts` says which screens get the sheet.
+- **A tablet on its side** gets the laptop's layout.
+
 ## CM-025 · 2026-11-27 · "How was your tea?" a page of its own, an easier rating, and the reviews page
 
 The owner: after the blends, "How was your tea?" should be an actual page — wider, its own — though the site
