@@ -6941,3 +6941,305 @@ html:has(.chai-checkout) {
     font-size: 112.5%;
   }
 }
+
+/* ==========================================================================
+   The header's pages on a wide screen (CM-027): a pill of warm glass with a drop of tea-coloured water under
+   the page you are on (LiquidNav.tsx), after the owner's "Waterline" navbar.
+   ========================================================================== */
+.chai-liquid {
+  --l-tint: rgb(255 249 236 / 0.34);
+  --l-fg: var(--ink);
+  --l-fg-soft: rgb(22 19 15 / 0.62);
+  --l-rim: rgb(255 255 255 / 0.75);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chai-liquid__list {
+  display: flex;
+  gap: 2px;
+}
+
+.chai-liquid li {
+  display: contents;
+}
+
+.chai-liquid[data-tone='dark'] {
+  --l-tint: rgb(40 26 14 / 0.42);
+  --l-fg: var(--cream);
+  --l-fg-soft: rgb(246 238 221 / 0.66);
+  --l-rim: rgb(255 236 200 / 0.3);
+}
+
+.chai-liquid__glass {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--l-tint);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(1.25) brightness(1.06);
+  box-shadow:
+    inset 0 1px 1px var(--l-rim),
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 12px 32px -14px rgb(60 30 0 / 0.5),
+    0 2px 6px rgb(60 30 0 / 0.1);
+  transition: background-color 0.4s var(--ease);
+}
+
+/* Over the header's plain cream (scrolled) the glass is a touch more visible. */
+.chai[data-scrolled]:not([data-end]) .chai-liquid {
+  --l-tint: rgb(244 232 206 / 0.6);
+}
+
+.chai-liquid__water {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.chai-liquid[data-gl='off'] .chai-liquid__water {
+  display: none;
+}
+
+/* Without the shader: a drop of glass, moved by the same spring. */
+.chai-liquid__drop {
+  display: none;
+  position: absolute;
+  inset-block: 5px;
+  left: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background:
+    radial-gradient(120% 140% at 30% 0%, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0) 55%),
+    rgb(255 244 220 / 0.55);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.95),
+    inset 0 -2px 6px rgb(217 140 20 / 0.28),
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    0 6px 16px -6px rgb(120 60 0 / 0.45);
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.chai-liquid[data-gl='off'] .chai-liquid__drop {
+  display: block;
+}
+
+.chai-liquid__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 40px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: var(--l-fg-soft);
+  font: 600 0.88rem / 1 var(--body);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+
+.chai:lang(ckb) .chai-liquid__item {
+  font-family: var(--kufi);
+}
+
+.chai-liquid__item:hover,
+.chai-liquid__item[aria-current='true'] {
+  color: var(--l-fg);
+}
+
+.chai-liquid__item:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.chai-liquid__ico {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.chai-liquid__ico svg {
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.chai-liquid__item[aria-current='true'] .chai-liquid__ico svg {
+  transform: translateY(-1px) scale(1.08);
+}
+
+.chai-liquid__door {
+  fill: transparent;
+}
+
+/* Each page's little scene. */
+.chai-liquid__ico[data-fx='glow'] svg {
+  animation: chai-l-hop 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transform-origin: 50% 100%;
+}
+
+.chai-liquid__ico[data-fx='glow'] .chai-liquid__door {
+  animation: chai-l-door 1.3s ease both;
+}
+
+@keyframes chai-l-hop {
+  30% {
+    transform: translateY(-5px) scale(1.04, 0.96);
+  }
+  55% {
+    transform: translateY(0) scale(1.12, 0.88);
+  }
+  75% {
+    transform: translateY(-2px) scale(0.98, 1.04);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+@keyframes chai-l-door {
+  30% {
+    fill: #fff0b0;
+  }
+  100% {
+    fill: rgb(254 165 0 / 0.55);
+  }
+}
+
+.chai-liquid__ico[data-fx='spin'] svg {
+  animation: chai-l-spin 1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes chai-l-spin {
+  from {
+    transform: perspective(80px) rotateY(0);
+  }
+  to {
+    transform: perspective(80px) rotateY(360deg) translateY(-1px) scale(1.08);
+  }
+}
+
+.chai-liquid__ico[data-fx='drop'] svg {
+  animation: chai-l-drop 0.95s cubic-bezier(0.4, 0, 0.3, 1) both;
+  transform-origin: 50% 100%;
+}
+
+@keyframes chai-l-drop {
+  26% {
+    transform: translateY(-13px) scale(0.88, 1.12);
+  }
+  46% {
+    transform: translateY(3px) scale(1.3, 0.68);
+  }
+  62% {
+    transform: translateY(-3px) scale(0.92, 1.08);
+  }
+  80% {
+    transform: translateY(0) scale(1.04, 0.97);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+.chai-liquid__ico[data-fx='drop']::before,
+.chai-liquid__ico[data-fx='drop']::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  inline-size: 4px;
+  block-size: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--saffron);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chai-liquid__ico[data-fx='drop']::before {
+  animation: chai-l-splash-l 0.95s ease-out both;
+}
+
+.chai-liquid__ico[data-fx='drop']::after {
+  animation: chai-l-splash-r 0.95s ease-out both;
+}
+
+@keyframes chai-l-splash-l {
+  0%,
+  44% {
+    opacity: 0;
+    transform: none;
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-5px, -6px);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: translate(-11px, 1px) scale(0.4);
+  }
+}
+
+@keyframes chai-l-splash-r {
+  0%,
+  44% {
+    opacity: 0;
+    transform: none;
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(5px, -7px);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: translate(12px, 1px) scale(0.4);
+  }
+}
+
+.chai-liquid__ico[data-fx='wave'] svg {
+  animation: chai-l-wave 0.9s ease-in-out both;
+  transform-origin: 50% 92%;
+}
+
+@keyframes chai-l-wave {
+  20% {
+    transform: rotate(-15deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chai-liquid__ico svg,
+  .chai-liquid__ico::before,
+  .chai-liquid__ico::after,
+  .chai-liquid__door {
+    animation: none !important;
+    transition: none;
+  }
+}

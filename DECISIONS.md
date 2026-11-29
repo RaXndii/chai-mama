@@ -1,5 +1,24 @@
 # Decisions
 
+## CM-027 · 2026-11-29 · the header's pages as a bar of liquid glass
+
+The owner sent a liquid-glass navbar ("Waterline", Nimbus UI, guglielmogiannattasio.it) for the header's links
+on a wide screen: "make it in our style and make it work".
+
+- **Its water and its glass, in Chai Mama's colours:** a pill of warm frosted glass; under the page you are on, a
+  drop of cream-and-tea water with an amber rim. Choosing another page, the drop stretches toward it, splits into
+  droplets on a long jump and merges back with a ripple; the mouse lifts the water under it; a tap sends a wave
+  along the pill; each page's icon plays its scene (the house's door lights saffron, the book turns, the bag
+  drops in with a splash, the speech bubble waves). On Our Story's ink the glass turns dark.
+- **Smooth first:** the water (a small WebGL shader inside the pill) is drawn only while something moves — the
+  pointer over it, a drop on its way, a ripple — and not at all at rest (the reference kept a slow swell
+  running all the time; here it swells only under the pointer). Lite mode uses the reference's CSS drop and no
+  WebGL; reduced motion moves the drop at once, with no scenes. No sound.
+- **Fitted to the site:** its own React and CSS, no Tailwind or shadcn (the reference's setup is not needed and
+  would add weight). The links are still links (a new tab works), Connect stays lit when chosen though its page
+  is Our Story's, and the arrow keys move between them without changing the page. Phones and tablets keep the
+  glass menu button (CM-016).
+
 ## CM-026 · 2026-11-29 · a layout for tablets and laptops
 
 The owner: the site is drawn for phones — on a laptop it looks the same as on a phone, or close; make the laptop

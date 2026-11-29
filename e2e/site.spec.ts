@@ -948,13 +948,41 @@ test.describe('Chai Mama — the shop (CM-010)', () => {
     );
   });
 
+  test('the header on a wide screen is a liquid-glass bar; its drop follows the page chosen (CM-027)', async ({
+    page,
+  }) => {
+    const errors = consoleErrors(page);
+    await page.goto('/');
+    await expect(site(page)).toHaveAttribute('data-stage', 'home', { timeout: LONG });
+    const bar = page.locator('.chai-liquid');
+    await expect(bar).toBeVisible();
+    await expect(bar).toHaveAttribute('data-tone', 'light');
+    const link = (name: string) => bar.getByRole('link', { name });
+    await expect(link('Home')).toHaveAttribute('aria-current', 'true');
+    // Connect is lit when chosen, though its page is Our Story's; on the ink the glass turns dark.
+    await link('Connect').click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(link('Connect')).toHaveAttribute('aria-current', 'true');
+    await expect(bar).toHaveAttribute('data-tone', 'dark');
+    await link('Shop').click();
+    await expect(link('Shop')).toHaveAttribute('aria-current', 'true');
+    await expect(bar).toHaveAttribute('data-tone', 'light');
+    // The arrows move between the pages, without going anywhere.
+    await link('Shop').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(link('Connect')).toBeFocused();
+    await expect(page).toHaveURL(/\/shop$/);
+    expect(errors).toEqual([]);
+  });
+
   test('nothing falls on any page any more (CM-020): no canvas, no worker', async ({ page }) => {
     const workers: string[] = [];
     page.on('worker', (w) => workers.push(w.url()));
     for (const path of ['/', '/shop', '/about']) {
       await page.goto(path);
       await expect(site(page)).toHaveAttribute('data-stage', 'home', { timeout: LONG });
-      await expect(page.locator('canvas')).toHaveCount(0);
+      // (The header's liquid bar draws its water on a canvas of its own, CM-027.)
+      await expect(page.locator('canvas:not(.chai-liquid__water)')).toHaveCount(0);
     }
     expect(workers).toEqual([]);
   });

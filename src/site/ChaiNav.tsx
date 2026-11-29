@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { chaimama as copy } from '@/content';
 import { LOCALES, type Locale } from '@/content/types';
 import { switchLocale } from '@/app/i18n';
 import mascotUrl from '../brand/mascot.webp';
 import { pathOf } from '../routes';
+import LiquidNav, { type LiquidFx, type LiquidItem } from './LiquidNav';
 import { NAV_PAGE, NAV_SECTIONS, type NavSection } from './nav';
 
 const LANGS: readonly Locale[] = ['en', 'ckb'];
@@ -20,6 +21,32 @@ const ICONS: Record<NavSection | 'close', string> = {
   'chai-connect': 'M5 5.8h14v9.4H10.6L6.6 18.6v-3.4H5V5.8Zm4 4.7h.01M12 10.5h.01M15 10.5h.01',
   close: 'M7 7l10 10M17 7 7 17',
 };
+
+/** Each page's little scene when chosen in the liquid bar (CM-027): the house's door lights, the book turns,
+ *  the bag drops in with a splash, the speech bubble waves. */
+const FX: Record<NavSection, LiquidFx> = {
+  'chai-top': 'glow',
+  'chai-about': 'spin',
+  'chai-tea': 'drop',
+  'chai-connect': 'wave',
+};
+
+/** The liquid bar's icons (18 px): the house has a door of its own, to light. */
+function BarIcon({ id }: { id: NavSection }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d={ICONS[id]}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {id === 'chai-top' && <path className="chai-liquid__door" d="M9.6 20v-5.6h4.8V20Z" />}
+    </svg>
+  );
+}
 
 function Glyph({ d }: { d: string }) {
   return (
@@ -119,27 +146,27 @@ export default function ChaiNav({ lang, current, onGo }: Props) {
     toggleMenu(false);
     onGo(id);
   };
+  // The page chosen in the bar: Connect stays lit when chosen, though its page is Our Story's.
+  const [picked, setPicked] = useState<NavSection | null>(null);
+  const lit = picked && NAV_PAGE[picked] === NAV_PAGE[current] ? picked : current;
+  const barItems = useMemo<LiquidItem[]>(
+    () =>
+      NAV_SECTIONS.map((id) => ({
+        id,
+        label: labels[id],
+        href: hrefOf(id),
+        icon: <BarIcon id={id} />,
+        fx: FX[id],
+      })),
+    // The labels follow the language.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lang],
+  );
   const choose = (l: Locale) => {
     setLangOpen(false);
     toggleMenu(false);
     switchLocale(l);
   };
-  const links = (where: string) => (
-    <ul className={`chai-nav__list chai-nav__list--${where}`}>
-      {NAV_SECTIONS.map((id) => (
-        <li key={id}>
-          <a
-            className="chai-nav__link"
-            href={hrefOf(id)}
-            onClick={go(id)}
-            aria-current={current === id ? 'true' : undefined}
-          >
-            {labels[id]}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
   const other: Locale = lang === 'ckb' ? 'en' : 'ckb';
   /** The menu's buttons, in the row's order from the close outwards: the pages, then the language. */
   const row = NAV_SECTIONS.length + 1;
@@ -232,7 +259,16 @@ export default function ChaiNav({ lang, current, onGo }: Props) {
       </svg>
       <div className="chai-header__start">
         <nav className="chai-nav" aria-label={copy.nav.label}>
-          {links('bar')}
+          <LiquidNav
+            items={barItems}
+            active={lit}
+            tone={NAV_PAGE[current] === 'about' ? 'dark' : 'light'}
+            label={copy.nav.label}
+            onPick={(id, e) => {
+              setPicked(id as NavSection);
+              go(id as NavSection)(e);
+            }}
+          />
         </nav>
       </div>
 
